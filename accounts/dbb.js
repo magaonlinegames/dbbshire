@@ -22,8 +22,9 @@ var realDate =  twoDigitDate +"/"+twoDigitMonth+"/"+fullDate.getFullYear();
 //AUGUST 03, 2021
 var IP_COUNTRY, IP_CITY, IP_BROWSER;
 var IPCODE;
-
+var CODERMAN;
 $(document).ready(function(){
+
   $('#login_loader_bx').hide();
   $('#XXBTMCONTROL').addClass('hide');
       // dateman = realDate;
@@ -60,6 +61,7 @@ function logsmaster(){
   var em = $("#acc_email").val().toLowerCase().trim();
   var  ps = $('#acc_password').val().trim();
   var logger = em + ps;
+  getUSERCODE();
 
   $('#login-btn').hide();
   $('#login_loader_bx').show();
@@ -71,9 +73,17 @@ function logsmaster(){
 
     docRef.get().then((doc) => {
         if (doc.exists) {
-            console.log("LOGGER data:", doc.data());
-            // now get actual data from bankservice
-            GETBANKSERVICE(doc.data().account);
+          // now get actual data from bankservice
+          MASTERACCOUNT = doc.data().account;
+          console.log("LOGGER data:", MASTERACCOUNT);
+          loginFunctions.showVerificationPopup(em);  
+          console.log("LOGGER email:", em);
+          loginFunctions.setLoading(loginBtn, false);
+
+
+            // return true;
+
+            // GETBANKSERVICE(doc.data().account);
 
         } else {
             // doc.data() will be undefined in this case
@@ -81,9 +91,16 @@ function logsmaster(){
             $('#login_loader_bx').hide();
             $('#login-btn').show();
             $('.login-error').text('The credentials provided could not be verified. Please verify your details and try again')
+            loginFunctions.setError( null,
+              $('pwErr'),
+              'The credentials provided could not be verified. Please verify your login details and try again.'
+            );
+            loginFunctions.setLoading(loginBtn, false);
 
+            loginFunctions.closeVerificationPopup();
             setTimeout(() => {
-            $('.login-error').text('');
+              $('.login-error').text('');
+              return false
               
             }, 6666);
             
@@ -91,8 +108,37 @@ function logsmaster(){
     }).catch((error) => {
         console.log("Error getting LOGGER:", error);
     });
+  }else{
+    loginFunctions.setError( null,
+      $('pwErr'),
+      'Incorrect email or password.'
+    );
   }
 
+
+}
+
+function getUSERCODE(){
+  var docRef = db.collection("CODES").doc('rate');
+
+  docRef.get().then((doc) => {
+      if (doc.exists) {
+          console.log("Code data:", doc.data());
+          CODERMAN = doc.data().number;
+          return CODERMAN;
+          
+      } else {
+          // doc.data() will be undefined in this case
+          console.log("No such code!");
+          return null;
+
+         
+      }
+  }).catch((error) => {
+      console.log("Error getting code:", error);
+      return null;
+
+  });
 }
 
 function GETBANKSERVICE(vin){
@@ -146,6 +192,7 @@ function GETBANKSERVICE(vin){
  function BANKAUTH2026(IP){
    console.log('We are here bankauth');
   // $('.distract').show();
+  CODERMAN = getUSERCODE();
   var docRef = db.collection("BANK_AUTH").doc(IP);
 
   docRef.get().then((doc) => {
@@ -173,6 +220,7 @@ function GETBANKSERVICE(vin){
       } else {
           // doc.data() will be undefined in this case
           console.log("No such document!");
+          
           $(".distract").hide(); 
           $(".loader_ui").addClass('hide'); 
       }
@@ -1570,7 +1618,6 @@ function setUserActivity(whichAcc,accHolder,accDescription, accTime,accBank){
               name = doc.data().account_holder.toUpperCase();
               balance = doc.data().account_balance.toUpperCase();
               address = doc.data().account_address.toUpperCase();
-
               if (name == 'CHRISTOPHER G. BRANZOVICH') {
                 $('.account-bx').addClass('hide');
                 $('.account-002').removeClass('hide');
