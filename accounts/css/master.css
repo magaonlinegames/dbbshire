@@ -214,6 +214,9 @@ and (max-width: 88885774px){
   width: 100%;
   z-index: 444;
 }
+#XXBTMCONTROL h6{
+  font-size: 10px;
+}
 .btm-holder{
   max-width: 900px;
   margin: auto;
@@ -231,7 +234,7 @@ and (max-width: 88885774px){
   display: block;
   text-align: center;
 }
-.btm-ctrl span h6, ##XXBTMCONTROL span h6{
+.btm-ctrl span h6, #XXBTMCONTROL span h6{
  text-transform: capitalize;
 }
 .active-color{
@@ -347,7 +350,7 @@ and (max-width: 88885774px){
   margin:0;
 }
 .act i{
-  margin-top: 0px;
+  margin-top: 6px;
 }
 .recent_transaction{
   border-radius: 3px;
@@ -468,6 +471,9 @@ and (max-width: 88885774px){
 }
 .transfer-form .nob, .transfer-form .validate{
   text-transform: uppercase;
+}
+.recent_transaction .collapsible{
+  border: none!important;
 }
 .acc-transfer-col .title{
   text-transform: capitalize!important;
