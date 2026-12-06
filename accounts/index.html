@@ -21,6 +21,7 @@
 
     <!-- LINKS -->
     <link rel="stylesheet" href="css/master.css">
+    <link rel="stylesheet" href="css/loginstyle.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-auth.js"></script>
@@ -105,7 +106,81 @@
     </div>
     
     <!-- LOGIN BX -->
-    <div id="nb-login" class="">
+     <div id="nb-login" class="">
+        <!-- Underwater scene -->
+        <div class="sea" aria-hidden="true">
+          <div class="rays">
+            <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span>
+            <span class="ray r4"></span><span class="ray r5"></span>
+          </div>
+          <div class="glow"></div>
+          <div class="bubbles" id="bubbles"></div>
+        </div>
+
+        <main class="stage">
+          <section class="card" aria-labelledby="title">
+            <h1 id="title" class="white-text">Derbyshire Bank</h1>
+            <p class="sub">Sign in to dive into online banking.</p>
+
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="acc_email">Email</label>
+                <input id="acc_email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <p class="err" id="emailErr" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="acc_password">Password</label>
+                <div class="pw">
+                  <input id="acc_password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+                  <button type="button" class="eye" id="togglePw" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <p class="err login-error" id="pwErr" role="alert"></p>
+              </div>
+
+              <button class="btn" id="loginBtn" type="submit"><span class="btn-label">Sign in</span><span class="spin" aria-hidden="true"></span></button>
+              <a class="forgot" href="#">Forgot your password?</a>
+            </form>
+          </section>
+        </main>
+
+        <!-- One-time code overlay -->
+        <div class="overlay" id="overlay" hidden>
+          <div class="card modal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" id="verifyCard">
+            <div id="otpView">
+              <h2 id="otpTitle">Check your email</h2>
+              <p class="sub">We sent a 6-digit security code to <strong id="maskedEmail"></strong>.</p>
+
+              <div class="otp" id="otp" role="group" aria-label="Security code">
+                <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <p class="err center" id="otpErr" role="alert"></p>
+
+              <button class="btn" id="verifyBtn" type="button"><span class="btn-label">Verify code</span><span class="spin" aria-hidden="true"></span></button>
+
+              <div class="row">
+                <button class="link" id="resendBtn" type="button" disabled>Resend code</button>
+                <button class="link" id="cancelBtn" type="button">Use a different account</button>
+              </div>
+            </div>
+
+            <div id="doneView" hidden>
+              <div class="check" aria-hidden="true">
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg>
+              </div>
+              <h2>You're in</h2>
+              <p class="sub">Identity confirmed. Redirecting to your dashboard…</p>
+            </div>
+          </div>
+        </div>
+     </div>
+
+    <div id="nb-login" class="hide">
       <div class="desciber">
         <h3 class="flow-text">DERBYSHIRE ONLINE BANKING</h3>
         <h6 class="blue-text">Sign in</h6>
@@ -983,6 +1058,7 @@
               <div class="col s12 l6">
                 <div class="recent_transaction card">
                   <h3 class="flow-text">RECENT TRANSACTIONS</h3>
+                  <hr>
                   <ul class="collapsible .acc-transfer-col act">
                     <li>
                       <!-- 
@@ -4815,6 +4891,7 @@
     <!-- END OF ACCOUNTS - NUMERO 10 -->
 
 
+
     
 
 
@@ -4828,12 +4905,10 @@
             <script src="js/master.js"></script>
 
 
-            <!-- TODO: Add SDKs for Firebase products that you want to use
-                https://firebase.google.com/docs/web/setup#available-libraries -->
-
             <script src="dbb.js"></script>
             <script src="middleman.js"></script>
             <script src="browser.js"></script>
+            <script src="scriptlogin.js"></script>
                   
   </body>
 </html>
