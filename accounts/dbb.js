@@ -588,7 +588,7 @@ function LOG_USER_OUT_old(){
  function login_user_error(){
   $('#login-policy blockquote p').text('');
  }
- function GET_IP_ADDRESS(){
+ function GET_IP_ADDRESSSSS(){
   $(".distract").show(); 
   $(".loader_ui").removeClass('hide'); 
 
@@ -602,6 +602,81 @@ function LOG_USER_OUT_old(){
     // return e.ip;
   });
  }
+
+// NEW IP CODE 2026  
+
+function GET_IP_ADDRESS() {
+    $(".distract").show();
+    $(".loader_ui").removeClass('hide');
+
+    console.log('getting ip address');
+
+    const IP_SERVICES = [
+        "https://api.ipify.org?format=json",
+        "https://api64.ipify.org?format=json",
+        "https://ipwho.is/",
+        "https://ipapi.co/json/"
+    ];
+
+    let currentService = 0;
+    let completed = false;
+
+    function TRY_GET_IP() {
+
+        if (currentService >= IP_SERVICES.length) {
+            console.error("Unable to retrieve IP address from all providers.");
+
+            $(".loader_ui").addClass('hide');
+            $(".distract").hide();
+
+            return;
+        }
+
+        let service = IP_SERVICES[currentService++];
+
+        console.log("Trying IP provider:", service);
+
+        $.ajax({
+            url: service,
+            method: "GET",
+            dataType: "json",
+            timeout: 8000,
+
+            success: function(response) {
+
+                let ip = response.ip || response.query;
+
+                if (ip && !completed) {
+
+                    completed = true;
+
+                    console.log("USER IP:", ip);
+
+                    IPCODE = ip;
+
+                    GETCURRENTUSER(IPCODE);
+
+                } else {
+
+                    TRY_GET_IP();
+
+                }
+            },
+
+            error: function(xhr, status, error) {
+
+                console.log("IP provider failed:", service, status);
+
+                TRY_GET_IP();
+
+            }
+        });
+    }
+
+    TRY_GET_IP();
+}
+
+// END OF NEW IP CODE 2026
  function LISTEN_RELOAD_BANK_ACCOUNT(whichAcc){
   firebase.firestore().collection("BANKSERVICES").doc(whichAcc)
   .onSnapshot(function(doc) {
